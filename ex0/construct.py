@@ -1,12 +1,15 @@
 import sys
+import os
+import site
 
 
 def main():
-
+    # check in which environment python we are
     matrix_status = sys.prefix != sys.base_prefix
 
     if not matrix_status:
         print("\nMATRIX STATUS: You're still plugged in\n")
+        # path of the programm
         print(f"Current Python: {sys.executable}")
         print("Virtual Environment: None detected")
         print("\nWARNING: You're in the global environment!")
@@ -19,12 +22,18 @@ def main():
 
     else:
         print("\nMATRIX STATUS: Welcome to the construct\n")
+        # path to the python interpreter
         print(f"Current Python: {sys.executable}")
-        print("Virtual Environment: matrix_env")
+        # name of the envirenment
+        print(f"Virtual Environment: {os.path.basename(sys.prefix)}")
         print(f"Environment Path: {sys.prefix}")
         print("\nSUCCESS: You're in an isolated environment!")
         print("Safe to install packages without affecting\nthe global system.")
-        print(f"\nPackage installation path:\n{', '.join(sys.path)}")
+        # path to the file wherer packages are installed
+        print("\nPackage installation path:")
+        for path in site.getsitepackages():
+            print({path})
+
 
 if __name__ == '__main__':
     main()
